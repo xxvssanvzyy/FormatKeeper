@@ -2,10 +2,8 @@
 
 **把调好的表格格式存下来，下次一键套用。** WPS 表格加载项，纯本地运行。
 
-![Download](https://img.shields.io/badge/download-latest-2ea44f?style=for-the-badge)
-
+[![Download](https://img.shields.io/badge/download-latest-2ea44f?style=for-the-badge)](https://github.com/xxvssanvzyy/FormatKeeper/releases/latest)
 ![Platform](https://img.shields.io/badge/WPS-表格%20%2F%20Windows-0078d4)
-
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ---
@@ -36,15 +34,15 @@
 
 ## 预设里存了什么
 
-| 字段        | 范围                        |
-| --------- | ------------------------- |
-| 字体名称      | 任意已安装字体                   |
-| 字号        | 1 ~ 409                   |
-| 行高        | 0 ~ 409，支持逐行设置（最多 2000 行） |
-| 列宽        | 0 ~ 255，支持逐列设置（最多 512 列）  |
-| 水平 / 垂直对齐 | 标准对齐方式全集                  |
-| 加粗、自动换行   | 开 / 关                     |
-| 空白行清理     | 可选的孤立行、连续空行删除             |
+| 字段 | 范围 |
+|---|---|
+| 字体名称 | 任意已安装字体 |
+| 字号 | 1 ~ 409 |
+| 行高 | 0 ~ 409，支持逐行设置（最多 2000 行） |
+| 列宽 | 0 ~ 255，支持逐列设置（最多 512 列） |
+| 水平 / 垂直对齐 | 标准对齐方式全集 |
+| 加粗、自动换行 | 开 / 关 |
+| 空白行清理 | 可选的孤立行、连续空行删除 |
 
 逐行行高和逐列列宽是这个工具和"格式刷"最大的区别——表头、正文、汇总行可以各自一套行高，一次套完。
 
@@ -78,17 +76,17 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 产物在 `dist/`：`FormatPresets.dll`（加载项）、两个架构的 `PresetUndoBridge.*.xll`、`Setup.exe`（安装程序，把前两者作为资源打包进去）。
 
-| 路径                           | 说明                  |
-| ---------------------------- | ------------------- |
-| `src/Addin.cs`               | WPS 加载项入口，功能区按钮     |
-| `src/Core.cs`                | 预设数据模型、校验、序列化       |
-| `src/Panel.cs`               | 设置面板（预设增删改、导入导出）    |
-| `src/Undo.cs`                | 撤销快照与还原             |
-| `src/Floating.cs`            | 浮动提示与状态显示           |
-| `src/Installer.cs`           | 安装 / 卸载逻辑           |
-| `native/NativeUndo.cs`       | 原生撤销桥接的托管侧          |
-| `native/PresetUndoBridge.il` | 手写 IL，编译为 `.xll`    |
-| `tests/Tests.cs`             | 回归测试（含四个 HostProbe） |
+| 路径 | 说明 |
+|---|---|
+| `src/Addin.cs` | WPS 加载项入口，功能区按钮 |
+| `src/Core.cs` | 预设数据模型、校验、序列化 |
+| `src/Panel.cs` | 设置面板（预设增删改、导入导出） |
+| `src/Undo.cs` | 撤销快照与还原 |
+| `src/Floating.cs` | 浮动提示与状态显示 |
+| `src/Installer.cs` | 安装 / 卸载逻辑 |
+| `native/NativeUndo.cs` | 原生撤销桥接的托管侧 |
+| `native/PresetUndoBridge.il` | 手写 IL，编译为 `.xll` |
+| `tests/Tests.cs` | 回归测试（含四个 HostProbe） |
 
 跑测试：`powershell -ExecutionPolicy Bypass -File test.ps1`
 
